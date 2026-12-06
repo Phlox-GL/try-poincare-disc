@@ -414,7 +414,7 @@
       :defs $ {}
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! () (; js/console.log PIXI)
-            if dev? $ load-console-formatter!
+            if dev? $ calcit.js/load-console-formatter!
             whenFontsReady $ fn () $ render-app!
             when mobile? $ render-control!
             start-control-loop! 8 on-control-event
