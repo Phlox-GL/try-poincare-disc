@@ -274,7 +274,7 @@
                   -> child-circles
                     ; take $ if (= 0 level) 1 5
                     map-indexed $ fn (idx child) (; swap! config/*shapes-collection conj next-circle)
-                      [] idx $ group ({})
+                      phlox.core/child-pair idx $ group ({})
                         ; circle $ {}
                           :position $ :center child
                           :radius $ :radius child
@@ -415,7 +415,11 @@
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! () (; js/console.log PIXI)
             if dev? $ calcit.js/load-console-formatter!
-            whenFontsReady $ fn () $ render-app!
+            let
+                fonts-ready! $ js-cast whenFontsReady $ Fn
+                  Fn $ -> Unit
+                  -> Unit
+              fonts-ready! $ fn () $ render-app!
             when mobile? $ render-control!
             start-control-loop! 8 on-control-event
             println "|App Started"
@@ -426,8 +430,12 @@
             if (js-nullish? build-errors)
               do (clear-phlox-caches!) (; js/console.clear) (render-app!)
                 when mobile? $ replace-control-loop! 8 on-control-event
-                hud! |ok~ |Ok
-              hud! |error build-errors
+                let
+                    hud-ok! $ js-cast hud! $ Fn String String (-> Unit)
+                  hud-ok! |ok~ |Ok
+              let
+                  hud-err! $ js-cast hud! $ Fn String (JsNullish JsObject) (-> Unit)
+                hud-err! |error build-errors
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
