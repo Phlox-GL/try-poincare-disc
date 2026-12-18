@@ -214,7 +214,7 @@
                       acc $ assert-type ([]) (List schema/ChildCircle)
                       idx 0
                       cursor-point p1
-                    hint-fn $ Fn (List schema/ChildCircle) Number (List Number)
+                    fn-type $ Fn (List schema/ChildCircle) Number (List Number)
                       -> $ List schema/ChildCircle
                     ; println acc idx cursor-point
                     if
