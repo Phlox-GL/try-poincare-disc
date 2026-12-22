@@ -3,25 +3,21 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |phlox/ |touch-control/
-      :type-slots $ {}
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        '*rendered-centers $ %{} 'CodeEntry (:doc |)
+        '*rendered-centers $ %{} 'CodeEntry
           :code $ quote $ defref *rendered-centers
             noted "|track centers at delta of 4px" $ []
-          :examples $ []
           :schema $ quote $ Ref
             List $ List Number
-        'atan2 $ %{} 'CodeEntry (:doc |)
+        'atan2 $ %{} 'CodeEntry
           :code $ quote $ defn atan2 (y x)
             decode-map-as (js/Math.atan2 y x) 'Number
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number) (:features :js-ffi)
-        'calc-chord-from-circle-point $ %{} 'CodeEntry (:doc |)
+        'calc-chord-from-circle-point $ %{} 'CodeEntry
           :code $ quote $ defn calc-chord-from-circle-point (center p1 theta)
             let[] (a b) center $ let[] (g h) p1 $ let
                 r0 config/space-radius
@@ -50,9 +46,8 @@
                                 let
                                     mirrored $ calculate-mirrored center ([] e f) p1
                                   schema/NextChord :chord-center ([] e f) :next mirrored
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number) Number (-> schema/NextChord)
-        'calc-next-circle $ %{} 'CodeEntry (:doc |)
+        'calc-next-circle $ %{} 'CodeEntry
           :code $ quote $ defn calc-next-circle (center p1 p2 theta)
             let[] (a b) center $ let[] (c d) p1 $ let[] (e f) p2
               let
@@ -88,9 +83,8 @@
                                 schema/Circle :center ([] g h) :radius $ sqrt $ +
                                   square $ - g c
                                   square $ - h d
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number) (List Number) Number (-> schema/Circle)
-        'calculate-chord $ %{} 'CodeEntry (:doc |)
+        'calculate-chord $ %{} 'CodeEntry
           :code $ quote $ defn calculate-chord (p1 p2)
             let
                 r config/space-radius
@@ -123,9 +117,8 @@
                         let
                             theta2 $ atan2 (- d cy) (- c cx)
                           schema/ChordInfo :center ([] cx cy) :radius r1 :theta1 theta1 :theta2 theta2
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number) (-> schema/ChordInfo)
-        'calculate-mirrored $ %{} 'CodeEntry (:doc |)
+        'calculate-mirrored $ %{} 'CodeEntry
           :code $ quote $ defn calculate-mirrored (p1 p2 p0)
             let[] (a b) p1 $ let[] (c d) p2 $ let[] (e f) p0
               let
@@ -143,21 +136,19 @@
                   complex/minus
                     complex/times footer $ [] 2 0
                     , p0
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number) (List Number)
             -> $ List Number
           :tests $ [] $ %{} 'TestEntry (:name |reflects-across-horizontal-geodesic)
             :code $ quote $ assert= ([] 1 -3)
               calculate-mirrored ([] 0 0) ([] 2 0) ([] 1 3)
-        'check-radian-angle $ %{} 'CodeEntry (:doc |)
+        'check-radian-angle $ %{} 'CodeEntry
           :code $ quote $ defn check-radian-angle (a)
             ; "|in case angle too large caused by negative radian used"
             if (> a &PI)
               - (* 2 &PI) a
               , a
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'comp-chord-segment $ %{} 'CodeEntry (:doc |)
+        'comp-chord-segment $ %{} 'CodeEntry
           :code $ quote $ defn comp-chord-segment (p1 p2) (; println p1 p2)
             let
                 r config/space-radius
@@ -198,11 +189,10 @@
                     :position $ [] 0 0
                     :points $ [] p1 p2
                 , None
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number)
             -> $ Option pschema/PhloxElement
             :features :state
-        'comp-circle-polygon $ %{} 'CodeEntry (:doc |)
+        'comp-circle-polygon $ %{} 'CodeEntry
           :code $ quote $ defn comp-circle-polygon (parts adjacent parent-radius center radius p1 delta-angle level)
             let
                 r1 radius
@@ -300,9 +290,8 @@
                                 ; swap! *rendered-centers conj $ :center child
                                 comp-circle-polygon parts adjacent radius (:center child) (:radius child) (:p1 child) delta-angle $ inc level
                             group $ {}
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (List Number) Number (List Number) Number Number (-> pschema/PhloxElement) (:features :state)
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defn comp-container ()
             let
                 parts config/parts
@@ -331,9 +320,8 @@
                   :line-style $ {} (:width 1) (:alpha 1)
                     :color $ hslx 200 80 70
                 comp-circle-polygon parts adjacent config/space-radius ([] 0 0) r1 p0 delta-angle 0
-          :examples $ []
           :schema $ quote $ Fn (-> pschema/PhloxElement) (:features :state)
-        'contains-center? $ %{} 'CodeEntry (:doc |)
+        'contains-center? $ %{} 'CodeEntry
           :code $ quote $ defn contains-center? (xs center)
             any? xs $ fn (c)
               and
@@ -343,76 +331,64 @@
                 > 2 $ abs $ -
                   .unwrap $ nth c 1
                   .unwrap $ nth center 1
-          :examples $ []
           :schema $ quote $ Fn
             List $ List Number
             List Number
             -> Bool
-        'square $ %{} 'CodeEntry (:doc |)
+        'square $ %{} 'CodeEntry
           :code $ quote $ defn square (x) (&* x x)
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'square-sum3 $ %{} 'CodeEntry (:doc |)
+        'square-sum3 $ %{} 'CodeEntry
           :code $ quote $ defn square-sum3 (a b c)
             + (* a a) (* b b) (* c c)
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number)
-        'tan $ %{} 'CodeEntry (:doc |)
+        'tan $ %{} 'CodeEntry
           :code $ quote $ defn tan (angle)
             decode-map-as (js/Math.tan angle) 'Number
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require
-            phlox.core :refer $ hslx circle container path-graphics create-list group
-            phlox.schema :as pschema
-            app.config :as config
-            app.schema :as schema
-            phlox.complex :as complex
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require
+          phlox.core :refer $ hslx circle container path-graphics create-list group
+          phlox.schema :as pschema
+          app.config :as config
+          app.schema :as schema
+          phlox.complex :as complex
     'app.config $ %{} 'FileEntry
       :defs $ {}
-        '*shapes-collection $ %{} 'CodeEntry (:doc |)
+        '*shapes-collection $ %{} 'CodeEntry
           :code $ quote $ defref *shapes-collection ([])
-          :examples $ []
           :schema $ quote $ Ref (List app.schema/Circle)
         'adjacent-size $ %{} 'CodeEntry (:doc "|put how many pieces together")
           :code $ quote $ def adjacent-size (read-int-option |adjacent |5)
-          :examples $ []
           :schema $ quote Number
-        'branch-level $ %{} 'CodeEntry (:doc |)
+        'branch-level $ %{} 'CodeEntry
           :code $ quote $ def branch-level (read-int-option |level |8)
-          :examples $ []
           :schema $ quote Number
         'parts $ %{} 'CodeEntry (:doc "|corners of each piece")
           :code $ quote $ def parts (read-int-option |parts |5)
-          :examples $ []
           :schema $ quote Number
-        'read-int-option $ %{} 'CodeEntry (:doc |)
+        'read-int-option $ %{} 'CodeEntry
           :code $ quote $ defn read-int-option (key fallback)
             decode-map-as
               js/parseInt $ .unwrap-or (get-env key) fallback
               , 'Number
-          :examples $ []
           :schema $ quote $ Fn String String (-> Number) (:features :io :js-ffi)
-        'site $ %{} 'CodeEntry (:doc |)
+        'site $ %{} 'CodeEntry
           :code $ quote $ def site
             {} (:dev-ui |http://localhost:8100/main.css) (:release-ui |http://cdn.tiye.me/favored-fonts/main.css)
               :cdn-url |https://cos-sh.tiye.me/Phlox-GL/try-poincare-disc/
               :title |Phlox
               :icon |http://cdn.tiye.me/logo/quamolit.png
               :storage-key |phlox
-          :examples $ []
           :schema $ quote $ Map Tag String
-        'space-radius $ %{} 'CodeEntry (:doc |)
+        'space-radius $ %{} 'CodeEntry
           :code $ quote $ def space-radius 400
-          :examples $ []
           :schema $ quote Number
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.config
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (; js/console.log PIXI)
             if dev? $ calcit.js/load-console-formatter!
             let
@@ -423,9 +399,8 @@
             when mobile? $ render-control!
             start-control-loop! 8 on-control-event
             println "|App Started"
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
               do (clear-phlox-caches!) (; js/console.clear) (render-app!)
@@ -437,57 +412,50 @@
                   hud-err! $ js-cast hud! $ Fn String (JsNullish JsObject) (-> Unit)
                 hud-err! |error build-errors
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             reset! *shapes-collection $ []
             render! (comp-container)
               fn (_event) &unit
               {}
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            phlox.core :refer $ render! clear-phlox-caches! on-control-event
-            app.comp.container :refer $ comp-container
-            phlox.config :refer $ dev? mobile?
-            |../assets/fonts.mjs :refer $ whenFontsReady
-            |./calcit.build-errors :default build-errors
-            |bottom-tip :default hud!
-            touch-control.core :refer $ render-control! start-control-loop! replace-control-loop!
-            app.config :refer $ *shapes-collection
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          phlox.core :refer $ render! clear-phlox-caches! on-control-event
+          app.comp.container :refer $ comp-container
+          phlox.config :refer $ dev? mobile?
+          |../assets/fonts.mjs :refer $ whenFontsReady
+          |./calcit.build-errors :default build-errors
+          |bottom-tip :default hud!
+          touch-control.core :refer $ render-control! start-control-loop! replace-control-loop!
+          app.config :refer $ *shapes-collection
     'app.schema $ %{} 'FileEntry
       :defs $ {}
-        'ChildCircle $ %{} 'CodeEntry (:doc |)
+        'ChildCircle $ %{} 'CodeEntry
           :code $ quote $ defstruct ChildCircle
             :p1 $ List Number
             :p2 $ List Number
             :center $ List Number
             :radius Number
-          :examples $ []
           :schema $ quote StructDef
-        'ChordInfo $ %{} 'CodeEntry (:doc |)
+        'ChordInfo $ %{} 'CodeEntry
           :code $ quote $ defstruct ChordInfo
             :center $ List Number
             :radius Number
             :theta1 Number
             :theta2 Number
-          :examples $ []
           :schema $ quote StructDef
-        'Circle $ %{} 'CodeEntry (:doc |)
+        'Circle $ %{} 'CodeEntry
           :code $ quote $ defstruct Circle
             :center $ List Number
             :radius Number
-          :examples $ []
           :schema $ quote StructDef
-        'NextChord $ %{} 'CodeEntry (:doc |)
+        'NextChord $ %{} 'CodeEntry
           :code $ quote $ defstruct NextChord
             :chord-center $ List Number
             :next $ List Number
-          :examples $ []
           :schema $ quote StructDef
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.schema
